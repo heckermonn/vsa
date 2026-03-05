@@ -1,0 +1,148 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* Base Colors based on AEVSA Logo */
+  --color-brand-red: #E32636;
+  --color-brand-gold: #F9A03F;
+  --color-brand-green: #20B2AA;
+  --color-brand-dark: #1F2937;
+  --color-brand-light: #FDFBF7;
+  --color-brand-white: #FFFFFF;
+
+  /* Shadows matching the playful, bold aesthetic */
+  --shadow-playful: 4px 4px 0px rgba(227, 38, 54, 0.4);
+  --shadow-playful-hover: 6px 6px 0px rgba(227, 38, 54, 0.6);
+  --shadow-glass: 0 8px 32px rgba(227, 38, 54, 0.1);
+}
+
+/* Utility classes mapped from theme */
+@utility text-brand-red {
+  color: var(--color-brand-red);
+}
+
+@utility text-brand-gold {
+  color: var(--color-brand-gold);
+}
+
+@utility text-brand-green {
+  color: var(--color-brand-green);
+}
+
+@utility text-brand-dark {
+  color: var(--color-brand-dark);
+}
+
+@utility text-brand-light {
+  color: var(--color-brand-light);
+}
+
+@utility bg-brand-red {
+  background-color: var(--color-brand-red);
+}
+
+@utility bg-brand-gold {
+  background-color: var(--color-brand-gold);
+}
+
+@utility bg-brand-green {
+  background-color: var(--color-brand-green);
+}
+
+@utility bg-brand-dark {
+  background-color: var(--color-brand-dark);
+}
+
+@utility bg-brand-light {
+  background-color: var(--color-brand-light);
+}
+
+@utility border-brand-red {
+  border-color: var(--color-brand-red);
+}
+
+@utility border-brand-gold {
+  border-color: var(--color-brand-gold);
+}
+
+@utility shadow-playful {
+  box-shadow: var(--shadow-playful);
+}
+
+@utility shadow-playful-hover {
+  box-shadow: var(--shadow-playful-hover);
+}
+
+@utility font-brand {
+  font-family: 'Outfit', sans-serif;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-brand-light text-brand-dark antialiased;
+    font-family: 'Outfit', sans-serif;
+    /* subtle dot background pattern for playfulness */
+    background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  ::selection {
+    @apply bg-brand-red text-white;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-4 ring-offset-2 ring-offset-brand-light ring-brand-gold rounded-md;
+  }
+}
+
+@layer components {
+
+  /* Bubbly, thick-bordered elements matching the logo */
+  .border-playful {
+    border: 3px solid var(--color-brand-red);
+    border-radius: 2rem;
+    /* Extremely rounded */
+  }
+
+  .border-playful-sm {
+    border: 3px solid var(--color-brand-red);
+    border-radius: 1.5rem;
+  }
+
+  .glass-panel {
+    background: rgba(253, 251, 247, 0.85);
+    backdrop-filter: blur(12px);
+    border: 3px solid var(--color-brand-red);
+    border-radius: 2rem;
+    box-shadow: var(--shadow-playful);
+  }
+}
+
+@layer utilities {
+  .section-anchor {
+    @apply scroll-mt-24;
+  }
+
+  /* Scrollbar override */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-brand-light;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-brand-dark/30;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-dark/50;
+  }
+}
